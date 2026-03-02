@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Clínica de Potencia CMJ</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; display: flex; justify-content: center; }
+        .container { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 500px; width: 100%; }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; font-size: 0.9em; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 15px; color: #34495e; }
+        select, input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .variable-group { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 5px; margin-top: 15px; border-left: 4px solid #3498db; }
+        .validacion-section { background-color: #e8eaee; padding: 15px; border-radius: 5px; margin-top: 20px; border-left: 4px solid #95a5a6; }
+        button { width: 100%; padding: 12px; background-color: #2ecc71; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+        button:hover { background-color: #27ae60; }
+        .resultado-box { margin-top: 20px; padding: 15px; background-color: #e8f8f5; border-radius: 5px; border: 1px solid #1abc9c; display: none; }
+        .resultado-valor { font-size: 24px; font-weight: bold; color: #16a085; text-align: center; margin: 10px 0; }
+        .estadisticas { font-size: 0.85em; color: #555; text-align: center; }
+        .error-msj { color: #c0392b; font-weight: bold; text-align: center; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Estimación de Potencia CMJ</h2>
+    <p class="subtitle">Herramienta basada en modelos predictivos de Machine Learning</p>
+
+    <label for="selectorModelo">Seleccione la Población / Modelo:</label>
+    <select id="selectorModelo" onchange="mostrarVariables()">
+        <option value="">-- Elija una opción --</option>
+        <option value="general">Toda la Población (Final Robusto)</option>
+        <option value="nohiper">Población No Hiperlaxa (Modelo Clínico)</option>
+        <option value="hiper">Población Hiperlaxa (Modelo Funcional)</option>
+    </select>
+
+    <div id="vars_general" class="variable-group">
+        <label>Masa Libre de Grasa (kg):</label> <input type="number" id="gen_mlg" step="0.1">
+        <label>Masa Grasa (kg):</label> <input type="number" id="gen_mg" step="0.1">
+        <label>Score Test de Beighton (0-9):</label> <input type="number" id="gen_tb" step="1">
+        <label>Prueba 30CST (reps):</label> <input type="number" id="gen_30cst" step="1">
+    </div>
+
+    <div id="vars_nohiper" class="variable-group">
+        <label>Masa Muscular (kg):</label> <input type="number" id="noh_mm" step="0.1">
+        <label>Índice de Grasa:</label> <input type="number" id="noh_ig" step="0.1">
+    </div>
+
+    <div id="vars_hiper" class="variable-group">
+        <label>Sexo:</label>
+        <select id="hip_sexo">
+            <option value="0">Opción 0 (Base)</option>
+            <option value="1">Opción 1</option>
+        </select>
+        <label>Edad (años):</label> <input type="number" id="hip_edad" step="1">
+        <label>Score IPAQ:</label> <input type="number" id="hip_ipaq" step="1">
+        <label>Longitud Tibial Derecha (cm):</label> <input type="number" id="hip_lt" step="0.1">
+    </div>
+
+    <div class="validacion-section">
+        <label>Potencia CMJ Real (Opcional - Para validación):</label>
+        <input type="number" id="potencia_real" step="0.1" placeholder="Ingrese el valor en Watts si lo conoce
